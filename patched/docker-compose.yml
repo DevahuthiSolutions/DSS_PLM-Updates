@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  # ── Typesense search engine ───────────────────────────────────
+  typesense:
+    image: typesense/typesense:26.0
+    container_name: dss-plm-typesense
+    restart: unless-stopped
+    ports:
+      - "8108:8108"
+    environment:
+      TYPESENSE_API_KEY: plm-search-key-2026
+      TYPESENSE_DATA_DIR: /data
+    volumes:
+      - typesense_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8108/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── PostgreSQL (existing) ────────────────────────────────────
+  postgres:
+    image: postgres:15
+    container_name: dss-plm-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${PGUSER:-postgres}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-postgres}
+      POSTGRES_DB: ${PGDATABASE:-dss_plm}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  typesense_data:
+  postgres_data:

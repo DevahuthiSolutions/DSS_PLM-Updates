@@ -1,0 +1,27 @@
+{
+  "_comment": "Task name auto-generation configuration. Edit this file to match your company's naming convention.",
+  "_examples": [
+    "TD-{NNN}           → TD-001",
+    "{PREFIX}-{NNN}     with prefix=TASK → TASK-001",
+    "{PREFIX}-{YYYY}-{NNN} with prefix=TD → TD-2026-001",
+    "{PREFIX}-{YY}-{NNN}   with prefix=TK → TK-26-001"
+  ],
+
+  "prefix": "TD",
+
+  "yearFormat": "YYYY",
+
+  "sequenceDigits": 3,
+
+  "separator": "-",
+
+  "pattern": "{PREFIX}{SEP}{NNN}",
+
+  "_patternTokens": {
+    "{PREFIX}": "Value of the 'prefix' field above",
+    "{SEP}":    "Value of the 'separator' field above",
+    "{YYYY}":   "Full 4-digit year (e.g. 2026)",
+    "{YY}":     "2-digit year (e.g. 26)",
+    "{NNN}":    "Auto-incremented sequence padded to 'sequenceDigits' digits"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_comment": "Project name auto-generation configuration. Edit this file to match your company's naming convention.",
+  "_examples": [
+    "PRJ-{YYYY}-{NNN}  → PRJ-2026-001",
+    "{PREFIX}-{YYYY}-{NNN} with prefix=ACME → ACME-2026-001",
+    "{PREFIX}-{YY}-{NNN}   with prefix=XYZ  → XYZ-26-001",
+    "{PREFIX}-{NNN}        with prefix=PROJ  → PROJ-001"
+  ],
+
+  "prefix": "PRJ",
+
+  "yearFormat": "YYYY",
+
+  "sequenceDigits": 3,
+
+  "separator": "-",
+
+  "pattern": "{PREFIX}{SEP}{YYYY}{SEP}{NNN}",
+
+  "_patternTokens": {
+    "{PREFIX}": "Value of the 'prefix' field above",
+    "{SEP}":    "Value of the 'separator' field above",
+    "{YYYY}":   "Full 4-digit year (e.g. 2026)",
+    "{YY}":     "2-digit year (e.g. 26)",
+    "{NNN}":    "Auto-incremented sequence padded to 'sequenceDigits' digits"
+  }
+}

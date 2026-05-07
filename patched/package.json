@@ -1,0 +1,5 @@
+{
+  "name": "dss-plm",
+  "private": true,
+  "workspaces": ["backend", "frontend"]
+}
